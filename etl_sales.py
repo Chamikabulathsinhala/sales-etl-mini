@@ -1,4 +1,5 @@
 import pandas as pd
+import sqlite3
 
 # 1. Extract (Read raw CSV)
 df = pd.read_csv("data/raw_sales.csv")
@@ -23,3 +24,14 @@ summary = (
 # 3. Load (Save clean summary)
 summary.to_csv("data/clean_sales_summary.csv", index=False)
 print(summary)
+
+# 4. Load into SQLite Database (Local DB)
+conn = sqlite3.connect("data/sales.db")
+summary.to_sql("sales_summary", conn, if_exists="replace", index=False)
+
+# Quick SQL verification query
+check = pd.read_sql("SELECT * FROM sales_summary ORDER BY total_amount DESC", conn)
+print("\nData loaded into SQLite successfully:")
+print(check)
+
+conn.close()
