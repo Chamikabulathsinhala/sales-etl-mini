@@ -1,0 +1,6 @@
+order_id,country,amount,status
+101, Sri Lanka ,50000,Completed
+102,India,75000,Completed
+102,India,75000,Completed
+103,UAE,,Cancelled
+104, Sri Lanka ,120000,Completed
